@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Story Shuffle · 故事接龙派对</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="grain"></div>
+<div id="app">
+
+<section id="home" class="screen active">
+  <div class="homeWrap">
+    <div class="brandMark"><span>✦</span> STORY SHUFFLE</div>
+    <div class="heroTitle">故事接龙<br><em>派对</em></div>
+    <p class="heroCopy">写下一个开头。<br>交换它。让故事变得完全失控。</p>
+    <div class="homeCard">
+      <label>你的昵称</label>
+      <input id="name" maxlength="24" placeholder="例如：祁寒">
+      <button id="create" class="primary big">创建新房间 <span>→</span></button>
+      <div class="or"><i></i><span>或者</span><i></i></div>
+      <div class="joinRow">
+        <input id="roomCode" maxlength="6" placeholder="房间码">
+        <button id="join" class="secondary big">加入</button>
+      </div>
+    </div>
+    <div class="homeFoot">2–12 人 · 手机浏览器即可游玩</div>
+  </div>
+</section>
+
+<section id="lobby" class="screen">
+  <div class="page">
+    <header class="bar">
+      <button class="iconBtn" id="leave">←</button>
+      <div class="miniBrand">STORY SHUFFLE</div>
+      <div class="roundDot">LOBBY</div>
+    </header>
+    <div class="lobbyHero">
+      <div class="eyebrow">PRIVATE ROOM</div>
+      <div class="roomCode" id="codeText">------</div>
+      <div class="copyHint">把房间码发给你的朋友</div>
+    </div>
+    <div class="sectionTitle"><span>玩家</span><b id="playerCount">0</b></div>
+    <div class="playerGrid" id="players"></div>
+    <div class="hostPanel">
+      <div class="hostTip">👑 房主控制游戏开始</div>
+      <button id="ready" class="primary wide">准备好了</button>
+      <button id="start" class="accent wide hidden">开始游戏 <span>→</span></button>
+      <div id="lobbyHint" class="hint"></div>
+    </div>
+  </div>
+</section>
+
+<section id="writing" class="screen">
+  <div class="page writingPage">
+    <header class="bar">
+      <div>
+        <div class="eyebrow">STORY SHUFFLE</div>
+        <div id="roundLabel" class="roundText">第 1 / 4 轮</div>
+      </div>
+      <div class="progressRing" id="submitCount">0 / 4</div>
+    </header>
+    <div class="roundIntro">
+      <div class="roundBadge" id="roundBadge">01</div>
+      <div>
+        <div class="eyebrow">YOUR TURN</div>
+        <h1 id="prompt">写下故事的开头。</h1>
+      </div>
+    </div>
+    <div id="storyToContinue" class="storyReceived hidden"></div>
+    <div class="writeCard">
+      <div class="paperTop"><span>你的片段</span><span id="charCount">0 字</span></div>
+      <textarea id="text" placeholder="故事从这里开始……"></textarea>
+      <div class="writeBottom">
+        <span>不限制创作长度</span>
+        <button id="submit" class="primary">完成 <span>→</span></button>
+      </div>
+    </div>
+    <div id="waiting" class="waitingCard hidden">
+      <div class="orbit"><span></span></div>
+      <div>
+        <strong>你的片段已锁定</strong>
+        <p id="waitText">正在等待其他玩家……</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reveal" class="screen revealScreen">
+  <div class="revealPage">
+    <header class="revealBar">
+      <div class="miniBrand">STORY SHUFFLE</div>
+      <div id="storyNumber" class="storyCounter">故事 1 / 1</div>
+      <div id="hostBadge" class="hostBadge"></div>
+    </header>
+    <main class="stage">
+      <div class="stageTop">
+        <div class="eyebrow">THE STORY</div>
+        <div id="storyTitle" class="revealTitle">故事揭晓</div>
+      </div>
+      <div id="revealContent" class="revealContent"></div>
+      <div class="revealControls">
+        <button id="playReveal" class="playButton"><span>▶</span> 播放故事</button>
+        <button id="nextStory" class="nextButton hidden">下一个故事 <span>→</span></button><button id="restartGame" class="restartButton hidden">再来一局 <span>↻</span></button>
+      </div>
+    </main>
+  </div>
+</section>
+</div>
+<div id="toast"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
